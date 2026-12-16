@@ -5,9 +5,10 @@ Redux CableCar is [Redux middleware](http://redux.js.org/docs/api/applyMiddlewar
 [![npm version](https://img.shields.io/npm/v/redux-cablecar.svg?style=flat-square)](https://www.npmjs.com/package/redux-cablecar)
 [![npm downloads](https://img.shields.io/npm/dm/redux-cablecar.svg?style=flat-square)](https://www.npmjs.com/package/redux-cablecar)
 
+> **Status:** stable, but no longer actively maintained. It works with Redux 4 and Action Cable 5. Forks are welcome.
+
 # NOTE! Take a Look at these other Packages first...
 If you are using a Javascript framework like React or Vue, these might be simpler approaches:  
-- [react-use-actioncable](https://github.com/ndhays/react-use-actioncable)
 - [actioncable-vue](https://github.com/mclintprojects/actioncable-vue) - still maintained?
 - [react-actioncable-provider](https://github.com/cpunion/react-actioncable-provider) - not maintained?
 
