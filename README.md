@@ -1,26 +1,26 @@
 # CableCar (redux-cablecar)
 
-Redux CableCar is [Redux middleware](http://redux.js.org/docs/api/applyMiddleware.html) connecting [Redux](http://redux.js.org/) actions to [Rails Action Cable](http://edgeguides.rubyonrails.org/action_cable_overview.html). It uses Action Cable's websocket connection to automatically pass specific redux actions from the client to the server, and converts messages coming from the server into client-side redux actions.
+> **Status:** stable, but no longer actively maintained. It works with Redux 4 and Action Cable 5. Forks are welcome.
+
+Redux CableCar is [Redux middleware](https://redux.js.org/docs/api/applyMiddleware.html) connecting [Redux](https://redux.js.org/) actions to [Rails Action Cable](https://edgeguides.rubyonrails.org/action_cable_overview.html). It uses Action Cable's websocket connection to automatically pass specific redux actions from the client to the server, and converts messages coming from the server into client-side redux actions.
 
 [![npm version](https://img.shields.io/npm/v/redux-cablecar.svg?style=flat-square)](https://www.npmjs.com/package/redux-cablecar)
 [![npm downloads](https://img.shields.io/npm/dm/redux-cablecar.svg?style=flat-square)](https://www.npmjs.com/package/redux-cablecar)
 
-> **Status:** stable, but no longer actively maintained. It works with Redux 4 and Action Cable 5. Forks are welcome.
-
-# NOTE! Take a Look at these other Packages first...
+# Alternative Packages...
 If you are using a Javascript framework like React or Vue, these might be simpler approaches:  
 - [actioncable-vue](https://github.com/mclintprojects/actioncable-vue) - still maintained?
 - [react-actioncable-provider](https://github.com/cpunion/react-actioncable-provider) - not maintained?
 
 # Installation
-```js6
-yarn add redux-cablecar
+```js
+npm add redux-cablecar
 ```
 
 # Usage
 ### Step 1
 Create cablecar route and middleware
-```js6
+```js
 import { createStore, applyMiddleware } from '@reduxjs/toolkit'
 import { createCableCarRoute } from 'redux-cablecar'
 
@@ -30,14 +30,14 @@ const cableCarMiddleware = cableCarRoute.createMiddleware()
   
 ### Step 2
 Add middleware to list of redux middleware
-```js6
+```js
 const middlewares = [cableCarMiddleware]
 const store = createStore(reducer, applyMiddleware(middlewares))
 ```
   
 ### Step 3
 Initialize the cablecar to the redux store with the Rails ActionCable channel
-```js6
+```js
 const options = {
     params: { room: 'game' },
     permittedActions: ['SERVER', 'RAILS', /.+ALSO_TO_SERVER$/]
@@ -47,7 +47,7 @@ const cableCar = cableCarRoute.connect(store, 'MainChannel', options)
 ```
 
 ### Server Side Example
-```rubyonrails
+```ruby
 class MainChannel < ApplicationCable::Channel
   def subscribed
     stream_from "#{params[:room]}"
@@ -173,7 +173,7 @@ class ChatChannel < ApplicationCable::Channel
   end
 end
 ```
-([See ActionCable documentation for more](http://edgeguides.rubyonrails.org/action_cable_overview.html))
+([See ActionCable documentation for more](https://edgeguides.rubyonrails.org/action_cable_overview.html))
 
 ## #send(action)
 Sends a direct message to Rails (outside of the Redux middleware chain)
