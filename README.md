@@ -1,6 +1,6 @@
 # CableCar (redux-cablecar)
 
-> **Status:** stable, but no longer actively maintained. It works with Redux 4 and Action Cable 5. Forks are welcome.
+> **Status:** stable, but no longer actively maintained.
 
 Redux CableCar is [Redux middleware](https://redux.js.org/docs/api/applyMiddleware.html) connecting [Redux](https://redux.js.org/) actions to [Rails Action Cable](https://edgeguides.rubyonrails.org/action_cable_overview.html). It uses Action Cable's websocket connection to automatically pass specific redux actions from the client to the server, and converts messages coming from the server into client-side redux actions.
 
