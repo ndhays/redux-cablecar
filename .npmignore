@@ -1,10 +1,9 @@
 index.ts
 src
 test
-.eslintrc
 webpack.config.js
 yarn.lock
 .DS_Store
 babel.config.js
-jest.config.ts
+jest.config.js
 tsconfig.json

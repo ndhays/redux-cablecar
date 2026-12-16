@@ -164,7 +164,7 @@ describe('CableCar', () => {
         cc.connected = false
         expect(() => {
             cc.send('action')
-        }).toThrowError()
+        }).toThrow()
     })
 
     it('#send actions (error on inactive)', () => {
@@ -172,7 +172,7 @@ describe('CableCar', () => {
         cc.active = false
         expect(() => {
             cc.send('action')
-        }).toThrowError()
+        }).toThrow()
     })
 
     it('#perform actions', () => {
@@ -188,7 +188,7 @@ describe('CableCar', () => {
         cc.connected = false
         expect(() => {
             cc.perform('m1', 'p1')
-        }).toThrowError()
+        }).toThrow()
     })
 
     it('#perform actions (error on inactive', () => {
@@ -196,7 +196,7 @@ describe('CableCar', () => {
         cc.active = false
         expect(() => {
             cc.perform('m1', 'p1')
-        }).toThrowError()
+        }).toThrow()
     })
 
     it('ignores internal actions', () => {
